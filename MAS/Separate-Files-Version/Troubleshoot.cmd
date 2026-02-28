@@ -738,7 +738,7 @@ echo [Successful]
 
 echo:
 echo Restarting wlidsvc ^& LicenseManager services...
-for %%# in (wlidsvc LicenseManager) do (%psc% "Start-Job { Restart-Service %%# } | Wait-Job -Timeout 20 | Out-Null")
+%psc% "'wlidsvc', 'LicenseManager' | ForEach-Object { Start-Job -ArgumentList $_ -ScriptBlock { Restart-Service $args[0] } } | Wait-Job -Timeout 20 | Out-Null"
 
 ::========================================================================================================================================
 

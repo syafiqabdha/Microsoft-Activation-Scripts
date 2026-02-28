@@ -695,7 +695,7 @@ set "_ident=HKU\S-1-5-19\SOFTWARE\Microsoft\IdentityCRL"
 
 if %keyerror% EQU 0 if defined _int (
 reg delete "%_ident%" /f %nul%
-for %%# in (wlidsvc LicenseManager sppsvc) do (%psc% "Start-Job { Restart-Service %%# } | Wait-Job -Timeout 20 | Out-Null")
+%psc% "'wlidsvc', 'LicenseManager', 'sppsvc' | ForEach-Object { Start-Job -ArgumentList $_ -ScriptBlock { Restart-Service $args[0] } } | Wait-Job -Timeout 20 | Out-Null"
 call :dk_refresh
 call :dk_act
 call :dk_checkperm
